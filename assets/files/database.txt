@@ -1,0 +1,17 @@
+---------- CREATE USER TABLE ----------------------
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+----------------------------------------------------
+
+----------ALTER USER TABLE -------------------------
+
+ALTER TABLE users ADD COLUMN reset_otp VARCHAR(6) NULL;
+ALTER TABLE users ADD COLUMN otp_expiry DATETIME NULL;
+
+--------------------------------------------------------
